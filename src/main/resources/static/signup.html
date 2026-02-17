@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventra · Create Account</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0c0c0e;--surface:#131316;--card:#1a1a1f;--border:#2a2a30;--accent:#f0522a;--accent2:#4a9eff;--text:#f0ede8;--muted:#6b6b75;--subtle:#3a3a42;--green:#4ac878}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:grid;grid-template-columns:1fr 520px}
+
+/* LEFT PANEL */
+.panel-left{position:relative;padding:56px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.panel-left::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+.glow{position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(240,82,42,0.08) 0%,transparent 65%);top:-100px;left:-100px;pointer-events:none}
+
+/* BRAND - TOP */
+.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.brand-mark{width:38px;height:38px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.brand-name{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:3px}
+
+/* HERO - MIDDLE */
+.hero{position:relative;z-index:1}
+.hero h1{font-family:'Bebas Neue',cursive;font-size:88px;line-height:0.92;letter-spacing:2px;margin-bottom:24px}
+.hero h1 em{color:var(--accent);font-style:normal;display:block}
+.hero p{font-size:14px;color:var(--muted);line-height:1.8;max-width:320px;font-weight:300}
+
+/* STEPS - BOTTOM */
+.steps{position:relative;z-index:1}
+.steps-title{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:16px}
+.step-item{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)}
+.step-item:last-child{border-bottom:none}
+.step-num{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:16px;flex-shrink:0}
+.step-num.current{background:var(--accent);color:white}
+.step-num.upcoming{background:var(--card);border:1px solid var(--border);color:var(--muted)}
+.step-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.step-label.current{color:var(--accent)}
+.step-label.upcoming{color:var(--muted)}
+.step-desc{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* RIGHT PANEL */
+.panel-right{background:var(--surface);border-left:1px solid var(--border);padding:48px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow-y:auto}
+.panel-right::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+.form-head{margin-bottom:28px}
+.tag{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+h2{font-family:'Bebas Neue',cursive;font-size:44px;letter-spacing:1px;line-height:1}
+.subtitle{font-size:13px;color:var(--muted);margin-top:6px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
+.field input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color 0.2s,box-shadow 0.2s}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,82,42,0.1)}
+.field input::placeholder{color:var(--subtle)}
+.pass-hint{font-size:11px;color:var(--muted);margin-top:5px;font-family:'DM Mono',monospace;line-height:1.5}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role-opt{border:1.5px solid var(--border);border-radius:6px;padding:12px 14px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:10px}
+.role-opt:hover{border-color:var(--subtle)}
+.role-opt.selected{border-color:var(--accent);background:rgba(240,82,42,0.07)}
+.role-opt input{display:none}
+.role-icon{font-size:18px}
+.role-name{font-family:'Bebas Neue',cursive;font-size:15px;letter-spacing:1px}
+.role-desc{font-size:11px;color:var(--muted);margin-top:1px}
+.btn{width:100%;padding:14px;background:var(--accent);border:none;border-radius:6px;font-family:'Bebas Neue',cursive;font-size:20px;letter-spacing:2px;color:white;cursor:pointer;transition:all 0.2s;margin-top:4px}
+.btn:hover{background:#d94420;transform:translateY(-1px);box-shadow:0 8px 24px rgba(240,82,42,0.3)}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none}
+.form-footer{text-align:center;margin-top:16px;font-size:13px;color:var(--muted)}
+.form-footer a{color:var(--accent);text-decoration:none;font-weight:500}
+.alert{padding:12px 16px;border-radius:6px;font-size:13px;margin-bottom:16px;display:none;font-family:'DM Mono',monospace;line-height:1.5}
+.alert.error{display:block;background:rgba(240,82,42,0.1);border:1px solid rgba(240,82,42,0.3);color:#ff8066}
+.alert.success{display:block;background:rgba(74,200,120,0.1);border:1px solid rgba(74,200,120,0.3);color:#4ac878}
+@media(max-width:900px){body{grid-template-columns:1fr}.panel-left{display:none}}
+</style>
+</head>
+<body>
+
+<!-- LEFT PANEL: Brand (top) → Hero (middle) → Steps (bottom) -->
+<div class="panel-left">
+  <div class="glow"></div>
+
+  <!-- TOP: Brand -->
+  <div class="brand">
+    <div class="brand-mark"></div>
+    <span class="brand-name">INVENTRA</span>
+  </div>
+
+  <!-- MIDDLE: Hero text -->
+  <div class="hero">
+    <h1>GET <em>STARTED.</em></h1>
+    <p>Create your account to access the Inventra inventory management system.</p>
+  </div>
+
+  <!-- BOTTOM: Step tracker -->
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-num current">01</div>
+      <div>
+        <div class="step-label current">CREATE ACCOUNT</div>
+        <div class="step-desc">Fill in your details</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num upcoming">02</div>
+      <div>
+        <div class="step-label upcoming">SIGN IN</div>
+        <div class="step-desc">Login with your credentials</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num upcoming">03</div>
+      <div>
+        <div class="step-label upcoming">DASHBOARD</div>
+        <div class="step-desc">Start managing inventory</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- RIGHT PANEL: Form -->
+<div class="panel-right">
+  <div class="form-head">
+    <h2>CREATE ACCOUNT</h2>
+    <p class="subtitle">Register a new Inventra user account</p>
+  </div>
+
+  <div id="alert" class="alert"></div>
+
+  <form id="signupForm">
+    <div class="grid-2">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="john_doe" required>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="john@company.com" required>
+      </div>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Min 8 chars" required>
+      <div class="pass-hint">⚠ Must include: Uppercase • Lowercase • Digit • Special char</div>
+    </div>
+    <div class="field">
+      <label>Role</label>
+      <div class="role-grid">
+        <div class="role-opt selected" onclick="selectRole('ADMIN',this)">
+          <input type="radio" name="role" value="ADMIN" checked>
+          <div class="role-icon">🔐</div>
+          <div><div class="role-name">ADMIN</div><div class="role-desc">Full access</div></div>
+        </div>
+        <div class="role-opt" onclick="selectRole('EMPLOYEE',this)">
+          <input type="radio" name="role" value="EMPLOYEE">
+          <div class="role-icon">👷</div>
+          <div><div class="role-name">EMPLOYEE</div><div class="role-desc">Standard access</div></div>
+        </div>
+      </div>
+    </div>
+    <button type="submit" class="btn" id="btn">CREATE ACCOUNT →</button>
+  </form>
+
+  <div class="form-footer">Already have an account? <a href="login.html">Sign in →</a></div>
+</div>
+
+<script>
+const API = 'http://localhost:8080/api/auth';
+let selectedRole = 'ADMIN';
+function selectRole(role, el) {
+  selectedRole = role;
+  document.querySelectorAll('.role-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+document.getElementById('signupForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const alertEl = document.getElementById('alert');
+  const btn = document.getElementById('btn');
+  alertEl.className = 'alert';
+  btn.disabled = true; btn.textContent = 'CREATING ACCOUNT...';
+  try {
+    const res = await fetch(`${API}/signup`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        username: document.getElementById('username').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        role: selectedRole
+      })
+    });
+    const data = await res.json();
+    if (res.ok || res.status === 201) {
+      alertEl.className = 'alert success';
+      alertEl.textContent = '✓ Account created successfully! Redirecting to login...';
+      setTimeout(() => window.location.href = 'login.html', 1500);
+    } else {
+      const msg = data.details ? data.details.join(' • ') : (data.message || 'Registration failed');
+      alertEl.className = 'alert error'; alertEl.textContent = '✗ ' + msg;
+      btn.disabled = false; btn.textContent = 'CREATE ACCOUNT →';
+    }
+  } catch {
+    alertEl.className = 'alert error'; alertEl.textContent = '✗ Cannot connect to server.';
+    btn.disabled = false; btn.textContent = 'CREATE ACCOUNT →';
+  }
+});
+</script>
+</body>
+</html>

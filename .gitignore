@@ -1,0 +1,19 @@
+# Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.eclipse
+
+# Environment / secrets
+application-prod.properties
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db

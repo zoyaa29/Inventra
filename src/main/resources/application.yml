@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: Inventra
+  
+  # Database Configuration
+  datasource:
+    url: jdbc:mysql://localhost:3306/inventra_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: zoya@2908!@#$%
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # JPA/Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update  # Use 'validate' in production
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  
+  # Mail Configuration (Gmail example)
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: zoyaakhan2908@gmail.com
+    password: togdolmiqhtbsbvs  # Use App Password, not regular password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+# JWT Configuration
+jwt:
+  secret: f28b9654f8aae4d5822026ef88c2eb067f8f179a00074e8802850a74aa24f76c  # Change this in production
+  expiration: 86400000  # 24 hours in milliseconds
+
+# Server Configuration
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Logging Configuration
+logging:
+  level:
+    com.inventra: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
